@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Dosa | AI-Powered Drone Dosa Delivery</title>
+  <meta name="description" content="Experience the future of Indian street food. Piping hot, golden crispy dosas delivered straight to your balcony by autonomous, AI-guided drones in under 5 minutes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --font-display: 'Outfit', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+
+      --bg-deep: #0d0d0d;
+      --bg-panel: #171717;
+      --bg-card: #1f1f1f;
+      
+      --primary: #fa8c16;
+      --primary-glow: rgba(250, 140, 22, 0.25);
+      --primary-dark: #d46b08;
+      
+      --secondary: #f5222d;
+      --secondary-glow: rgba(245, 34, 45, 0.2);
+
+      --accent: #2eb872;
+      --accent-glow: rgba(46, 184, 114, 0.25);
+
+      --text-primary: #f2f2f2;
+      --text-secondary: #a6a6a6;
+      --text-muted: #737373;
+
+      --border-glow: rgba(250, 140, 22, 0.15);
+      --border-translucent: rgba(255, 255, 255, 0.08);
+
+      --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-card);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .text-gradient-saffron {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    .glass-panel {
+      background: rgba(23, 23, 23, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-translucent);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .glass-panel-glow {
+      background: rgba(23, 23, 23, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), 0 0 15px var(--primary-glow);
+    }
+
+    .interactive-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-translucent);
+      border-radius: 16px;
+      padding: 24px;
+      transition: var(--transition-bounce);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interactive-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 50%, rgba(250, 140, 22, 0.05) 100%);
+      transition: var(--transition-smooth);
+      pointer-events: none;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(250, 140, 22, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 10px var(--primary-glow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #000;
+      border: none;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(250, 140, 22, 0.5);
+      background: linear-gradient(135deg, #ffb04c 0%, var(--primary) 100%);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border: 1px solid var(--border-translucent);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(250, 140, 22, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-glow {
+      animation: buttonPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes buttonPulse {
+      0%, 100% { box-shadow: 0 0 8px var(--primary-glow); }
+      50% { box-shadow: 0 0 20px rgba(250, 140, 22, 0.6); }
+    }
+
+    @keyframes hoverFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .animate-float {
+      animation: hoverFloat 4s infinite ease-in-out;
+    }
+
+    @keyframes bladeSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .animate-spin-fast {
+      animation: bladeSpin 0.3s linear infinite;
+    }
+
+    @keyframes riseSteam {
+      0% { transform: translateY(0px) scale(0.9); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateY(-20px) scale(1.1); opacity: 0; }
+    }
+
+    .steam-particle {
+      animation: riseSteam 2s infinite linear;
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .radar-ring {
+      position: absolute;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      animation: radarPulse 2s infinite ease-out;
+    }
+
+    .hero-grid-bg {
+      background-image: 
+        linear-gradient(rgba(250, 140, 22, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 140, 22, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center top;
+    }
+
+    .glow-spot {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .text-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-translucent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition-smooth);
+      width: 100%;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition-smooth);
+      position: relative;
+      padding: 8px 0;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--primary);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .chat-bubble {
+      padding: 12px 16px;
+      border-radius: 12px;
+      max-width: 80%;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .chat-bubble-ai {
+      background: rgba(250, 140, 22, 0.1);
+      border: 1px solid rgba(250, 140, 22, 0.2);
+      color: var(--text-primary);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .chat-bubble-user {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-translucent);
+      color: var(--text-primary);
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .metric-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .grid-responsive {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .timeline-step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+    }
+
+    .timeline-step.active {
+      background: rgba(250, 140, 22, 0.08);
+      border: 1px solid rgba(250, 140, 22, 0.2);
+    }
+
+    .timeline-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-translucent);
+      transition: var(--transition-smooth);
+    }
+
+    .timeline-step.active .timeline-icon-box {
+      background: var(--primary);
+      color: #000;
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .timeline-step.completed .timeline-icon-box {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tab-btn {
+      padding: 8px 20px;
+      border-radius: 25px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #000;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    .tab-btn.inactive {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border: 1px solid var(--border-translucent);
+    }
+
+    .tab-btn.inactive:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .hide-mobile {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="hero-grid-bg">
+  <!-- Background radial glows -->
+  <div class="glow-spot" style="top: -10%; left: -10%;"></div>
+  <div class="glow-spot" style="bottom: 20%; right: -10%; background: radial-gradient(circle, rgba(245, 34, 45, 0.2) 0%, transparent 70%);"></div>
+
+  <!-- Header / Navbar -->
+  <header class="glass-panel" style="position: sticky; top: 16px; zIndex: 100; margin: 16px auto; width: calc(100% - 32px); maxWidth: 1200px; padding: 12px 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <!-- Logo -->
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary) 0%, #f5222d 100%); borderRadius: 10px;">
+          <i data-lucide="compass" style="width: 22px; height: 22px; color: #000;" class="animate-float"></i>
+        </div>
+        <div>
+          <span style="fontSize: 1.4rem; fontWeight: 800; letter-spacing: -0.03em;">
+            AIR <span style="color: var(--primary);">DOSA</span>
+          </span>
+          <div style="fontSize: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); margin-top: -2px;">
+            AI-Aero Gastronomy
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav style="display: flex; gap: 24px; align-items: center;" class="hide-mobile">
+        <a href="#hero" class="nav-link">Home</a>
+        <a href="#simulator" class="nav-link" onclick="switchTab('simulator')">Aero-Simulator</a>
+        <a href="#simulator" class="nav-link" onclick="switchTab('ai-chef')">AI Chef</a>
+        <a href="#menu" class="nav-link">Fleet Menu</a>
+        <a href="#stats" class="nav-link">Live Telemetry</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div>
+        <a href="#simulator" class="btn btn-primary btn-glow" style="padding: 8px 18px; fontSize: 0.85rem;" onclick="switchTab('simulator')">
+          <i data-lucide="utensils" style="width: 14px; height: 14px;"></i> Simulate Order
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="container" style="padding-top: 60px; padding-bottom: 60px; position: relative;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: center;">
+      
+      <!-- Hero Left Column -->
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(250, 140, 22, 0.08); border: 1px solid rgba(250, 140, 22, 0.2); border-radius: 50px; align-self: flex-start;">
+          <i data-lucide="sparkles" style="width: 14px; height: 14px; color: var(--primary);"></i>
+          <span style="font-size: 0.75rem; font-weight: 600; color: var(--primary); letter-spacing: 0.05em; text-transform: uppercase;">
+            Autonomous Balcony Drop-off
+          </span>
+        </div>
+
+        <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">
+          Hot, Crispy Dosa.<br>
+          <span class="text-gradient-saffron">Delivered by Drones</span><br>
+          in 5 Minutes.
+        </h1>
+
+        <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; max-width: 540px;">
+          Experience the evolution of Indian breakfast. Combining custom-engineered drone aero-frames with localized AI grid kitchens. Our drones navigate air corridors to deploy sizzling hot dosas right to your balcony window.
+        </p>
+
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;">
+          <a href="#simulator" class="btn btn-primary" onclick="switchTab('simulator')">
+            Launch Order Simulator <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+          </a>
+          <a href="#menu" class="btn btn-secondary">
+            View Aero-Menu
+          </a>
+        </div>
+
+        <!-- Quick trust metrics -->
+        <div style="display: flex; gap: 32px; margin-top: 24px; border-top: 1px solid var(--border-translucent); padding-top: 24px;">
+          <div>
+            <h4 style="font-size: 1.8rem; color: #fff; font-weight: 700;">5 Mins</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Guaranteed Delivery</p>
+          </div>
+          <div>
+            <h4 style="font-size: 1.8rem; color: var(--accent); font-weight: 700;">99.4%</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Crispiness Rating</p>
+          </div>
+          <div>
+            <h4 style="font-size: 1.8rem; color: var(--primary); font-weight: 700;">45+ km/h</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Drone Cruise Speed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right Column (Animated Drone Box) -->
+      <div style="display: flex; justify-content: center; align-items: center; position: relative;">
+        <!-- Visual glow backdrop -->
+        <div style="position: absolute; width: 80%; height: 80%; background: radial-gradient(circle, rgba(250, 140, 22, 0.15) 0%, transparent 60%); filter: blur(20px); z-index: -1;"></div>
+        
+        <!-- The Drone Wrapper Card -->
+        <div class="glass-panel-glow animate-float" style="width: 100%; max-width: 440px; padding: 32px; position: relative; border: 1px solid rgba(250, 140, 22, 0.2);">
+          
+          <!-- Drone UI Header -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border-translucent); padding-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="activity" style="width: 16px; height: 16px; color: var(--primary);" class="animate-spin-fast"></i>
+              <span style="font-size: 0.75rem; font-family: monospace; color: var(--text-secondary);">DRONE_AERO_ALPHA_09</span>
+            </div>
+            <span style="font-size: 0.7rem; color: var(--accent); display: flex; align-items: center; gap: 4px;">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent); display: inline-block;"></span> GPS ACTIVE
+            </span>
+          </div>
+
+          <!-- Graphic Representation of Drone -->
+          <div style="height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+            
+            <!-- Propellers -->
+            <div style="display: flex; gap: 120px; position: absolute; top: 35px; z-index: 2;">
+              <div class="animate-spin-fast" style="width: 50px; height: 3px; background: rgba(255,255,255,0.7); border-radius: 2px;"></div>
+              <div class="animate-spin-fast" style="width: 50px; height: 3px; background: rgba(255,255,255,0.7); border-radius: 2px;"></div>
+            </div>
+
+            <!-- Drone Body SVG -->
+            <svg width="240" height="120" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));">
+              <!-- Arms -->
+              <path d="M40 40H200" stroke="#444" stroke-width="6" stroke-linecap="round" />
+              <path d="M60 40L80 65" stroke="#333" stroke-width="8" />
+              <path d="M180 40L160 65" stroke="#333" stroke-width="8" />
+              <!-- Drone main chassis -->
+              <rect x="80" y="25" width="80" height="30" rx="15" fill="#1f1f1f" stroke="var(--primary)" stroke-width="2" />
+              <circle cx="120" cy="40" r="8" fill="var(--primary)" />
+              <!-- Glowing lens/camera -->
+              <circle cx="120" cy="52" r="4" fill="#00ffff" />
+              <!-- Saffron Cargo Container -->
+              <rect x="90" y="55" width="60" height="35" rx="8" fill="var(--primary)" />
+              <rect x="95" y="60" width="50" height="25" rx="4" fill="#000" fill-opacity="0.4" />
+              <path d="M110 72L120 79L130 72" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Landing skids -->
+              <path d="M85 85L80 105H100" stroke="#444" stroke-width="4" stroke-linecap="round" />
+              <path d="M155 85L160 105H140" stroke="#444" stroke-width="4" stroke-linecap="round" />
+            </svg>
+
+            <!-- Steam Particles Rising -->
+            <div style="position: absolute; bottom: 0; display: flex; gap: 12px;">
+              <div class="steam-particle" style="width: 2px; height: 12px; background: rgba(250, 140, 22, 0.4); filter: blur(1px); animation-delay: 0s;"></div>
+              <div class="steam-particle" style="width: 3px; height: 16px; background: rgba(250, 140, 22, 0.3); filter: blur(1px); animation-delay: 0.5s;"></div>
+              <div class="steam-particle" style="width: 2px; height: 10px; background: rgba(255, 255, 255, 0.4); filter: blur(1px); animation-delay: 0.2s;"></div>
+            </div>
+          </div>
+
+          <!-- Live Status Readout -->
+          <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 16px 20px; margin-top: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div>
+                <span style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); display: block;">
+                  Payload Heat
+                </span>
+                <span style="font-size: 1rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 4px;">
+                  <i data-lucide="flame" style="width: 14px; height: 14px;"></i> 79.4 °C
+                </span>
+              </div>
+              <div>
+                <span style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); display: block;">
+                  Crispy Integrity
+                </span>
+                <span style="font-size: 1rem; font-weight: 700; color: var(--accent); display: flex; align-items: center; gap: 4px;">
+                  <i data-lucide="gauge" style="width: 14px; height: 14px;"></i> 96.2%
+                </span>
+              </div>
+              <div>
+                <span style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); display: block;">
+                  Cruise Altitude
+                </span>
+                <span style="font-size: 1rem; font-weight: 700; color: #fff;">
+                  115 meters
+                </span>
+              </div>
+              <div>
+                <span style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); display: block;">
+                  Aero-Velocity
+                </span>
+                <span style="font-size: 1rem; font-weight: 700; color: #fff;">
+                  48.5 km/h
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Control panel & Simulator Tabbed -->
+  <section id="simulator" class="container" style="padding-bottom: 80px; padding-top: 40px;">
+    <div class="glass-panel" style="padding: 32px; position: relative;">
+      
+      <!-- Title -->
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px;">
+        <h2 style="font-size: 2.2rem; font-weight: 800;">
+          Launch Control &amp; <span class="text-gradient-saffron">AI Command Center</span>
+        </h2>
+        <p style="color: var(--text-secondary); margin-top: 8px; max-width: 600px;">
+          Test the Aero-Dosa flight sequence below or chat directly with our AI Chef-Pilot to cook up recommendation metrics.
+        </p>
+
+        <!-- Tabs -->
+        <div style="display: flex; background: rgba(255,255,255,0.04); padding: 4px; border-radius: 30px; border: 1px solid var(--border-translucent); margin-top: 24px;">
+          <button id="tab-btn-simulator" onclick="switchTab('simulator')" class="tab-btn active">
+            🛸 Flight Simulator
+          </button>
+          <button id="tab-btn-aichef" onclick="switchTab('ai-chef')" class="tab-btn inactive">
+            🧠 AI Chef Copilot
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulator View -->
+      <div id="view-simulator" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px;">
+        <!-- Configuration form -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <h3 style="font-size: 1.3rem; font-weight: 700; border-bottom: 1px solid var(--border-translucent); padding-bottom: 10px;">
+            1. Configure Payload
+          </h3>
+
+          <div>
+            <label style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-bottom: 8px; text-transform: uppercase; font-weight: 600;">
+              Select Dosa Recipe
+            </label>
+            <select id="sim-dosa" class="text-input" style="appearance: auto;">
+              <option value="AI-Podi Hyperdrive">AI-Podi Hyperdrive Dosa (Super Spicy)</option>
+              <option value="Classic Masala Cyber-Glide">Classic Masala Cyber-Glide (Potato Spiced)</option>
+              <option value="Neer Ether-Float">Neer Ether-Float Dosa (Soft &amp; Feather-light)</option>
+              <option value="Cheese Blast Drone-Drop">Cheese Blast Drone-Drop (Molten Cheese &amp; Chili)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-bottom: 8px; text-transform: uppercase; font-weight: 600;">
+              Select Core Companion (Dip)
+            </label>
+            <select id="sim-chutney" class="text-input" style="appearance: auto;">
+              <option value="Gunpowder Ghee">Gunpowder Ghee + Tomato Fiery Red</option>
+              <option value="Mint Chutney">Cool Coconut Mint Chutney</option>
+              <option value="Ginger infusion">Tangy Ginger &amp; Tamarind Splash</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-bottom: 8px; text-transform: uppercase; font-weight: 600;">
+              Select Drone Delivery Class
+            </label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <button id="drone-interceptor" onclick="selectDrone('Interceptor-AD4')" style="background: rgba(250, 140, 22, 0.15); border: 1px solid var(--primary); color: var(--primary); padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">
+                Interceptor (Fast)
+              </button>
+              <button id="drone-hexacarrier" onclick="selectDrone('HexaCarrier-X2')" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-translucent); color: var(--text-primary); padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">
+                Heavy Cargo
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-launch-sim" onclick="runSimulation()" class="btn btn-primary btn-glow" style="width: 100%; padding: 16px; margin-top: 12px; border: none;">
+            🚀 Ignite Griddle &amp; Launch Drone
+          </button>
+        </div>
+
+        <!-- Telemetry Tracker HUD -->
+        <div class="glass-panel" style="background: rgba(0,0,0,0.4); padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-translucent); padding-bottom: 12px;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary);">
+              LIVE FLIGHT HUD
+            </span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="radar-ring" style="width: 12px; height: 12px; position: relative; display: inline-block;"></span>
+              <span id="sim-status-txt" style="font-size: 0.75rem; color: var(--text-secondary); font-family: monospace;">
+                STATUS: IDLE
+              </span>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div style="margin: 20px 0;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 6px;">
+              <span>Sequence Progress</span>
+              <span id="sim-progress-txt" style="color: var(--primary); font-weight: 700;">0%</span>
+            </div>
+            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden;">
+              <div id="sim-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%); transition: width 0.15s ease-out;"></div>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div style="display: flex; flex-direction: column; gap: 12px; margin: 10px 0;">
+            <div id="step-cook" class="timeline-step">
+              <div class="timeline-icon-box"><i data-lucide="flame" style="width: 16px; height: 16px;"></i></div>
+              <div>
+                <h4 style="font-size: 0.85rem; font-weight: 700;">AI Grid Cooking</h4>
+                <p style="font-size: 0.75rem; color: var(--text-secondary);">Spread thin, crisping batter with pure ghee</p>
+              </div>
+            </div>
+
+            <div id="step-takeoff" class="timeline-step">
+              <div class="timeline-icon-box"><i data-lucide="wind" style="width: 16px; height: 16px;"></i></div>
+              <div>
+                <h4 style="font-size: 0.85rem; font-weight: 700;">Thermal Docking &amp; Takeoff</h4>
+                <p style="font-size: 0.75rem; color: var(--text-secondary);">Sealed into airtight container, rotor ignition</p>
+              </div>
+            </div>
+
+            <div id="step-cruise" class="timeline-step">
+              <div class="timeline-icon-box"><i data-lucide="compass" style="width: 16px; height: 16px;"></i></div>
+              <div>
+                <h4 style="font-size: 0.85rem; font-weight: 700;">Balcony Transit Path</h4>
+                <p style="font-size: 0.75rem; color: var(--text-secondary);">Cruising drone corridors, navigating wind currents</p>
+              </div>
+            </div>
+
+            <div id="step-dropoff" class="timeline-step">
+              <div class="timeline-icon-box"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i></div>
+              <div>
+                <h4 style="font-size: 0.85rem; font-weight: 700;">Decoupled Balcony Drop</h4>
+                <p style="font-size: 0.75rem; color: var(--text-secondary);">LiDAR safety clearance, winching down thermal pod</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gauges -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: rgba(0,0,0,0.5); padding: 14px; border-radius: 10px; border: 1px solid var(--border-translucent); margin-top: 16px;">
+            <div style="text-align: center;">
+              <span style="font-size: 0.6rem; color: var(--text-muted); display: block;">ALTITUDE</span>
+              <span id="hud-altitude" style="font-size: 0.95rem; font-weight: 800; color: #fff;">0 m</span>
+            </div>
+            <div style="text-align: center;">
+              <span style="font-size: 0.6rem; color: var(--text-muted); display: block;">SPEED</span>
+              <span id="hud-speed" style="font-size: 0.95rem; font-weight: 800; color: var(--primary);">0 km/h</span>
+            </div>
+            <div style="text-align: center;">
+              <span style="font-size: 0.6rem; color: var(--text-muted); display: block;">CRISP RETENTION</span>
+              <span id="hud-crisp" style="font-size: 0.95rem; font-weight: 800; color: var(--accent);">100%</span>
+            </div>
+          </div>
+
+          <!-- Final Delivery Success Modal -->
+          <div id="sim-success-alert" style="display: none; margin-top: 16px; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent); border-radius: 10px; padding: 12px; text-align: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--accent); font-weight: 700; font-size: 0.9rem;">
+              <i data-lucide="check-circle" style="width:16px; height: 16px;"></i> DELIVERED FRESH!
+            </div>
+            <p id="success-alert-message" style="font-size: 0.75rem; color: var(--text-primary); margin-top: 4px;"></p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- AI Chef View -->
+      <div id="view-aichef" style="display: none; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px;">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <h3 style="font-size: 1.3rem; font-weight: 700; border-bottom: 1px solid var(--border-translucent); padding-bottom: 10px;">
+            AI Sensory Customizer
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+            Our AI Chef does not just cook; it customizes drone delivery metrics based on sensory profiles. For example, spice levels above 80% automatically trigger our high-speed Interceptor-class drones to minimize thermodynamic cooling.
+          </p>
+
+          <div>
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 8px;">
+              CLICK TO CHAT:
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <button onclick="submitPrompt('Late-night coding crunch 💻')" class="btn btn-secondary" style="justify-content: flex-start; padding: 10px; border-radius: 8px; font-size: 0.85rem;">
+                Late-night coding crunch 💻
+              </button>
+              <button onclick="submitPrompt('Super spicy hungover cure 🔥')" class="btn btn-secondary" style="justify-content: flex-start; padding: 10px; border-radius: 8px; font-size: 0.85rem;">
+                Super spicy hungover cure 🔥
+              </button>
+              <button onclick="submitPrompt('Light, crisp & healthy 🍃')" class="btn btn-secondary" style="justify-content: flex-start; padding: 10px; border-radius: 8px; font-size: 0.85rem;">
+                Light, crisp & healthy 🍃
+              </button>
+            </div>
+          </div>
+
+          <div style="padding: 16px; background: rgba(255,255,255,0.02); border-radius: 10px; border: 1px solid var(--border-translucent); display: flex; gap: 12px; align-items: center;">
+            <i data-lucide="info" style="width: 24px; height: 24px; color: var(--primary); flex-shrink: 0;"></i>
+            <span style="font-size: 0.75rem; color: var(--text-secondary);">
+              The AI checks ambient humidity and barometric pressure before recommending batter thickness.
+            </span>
+          </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="glass-panel" style="background: rgba(0,0,0,0.5); height: 420px; display: flex; flex-direction: column; overflow: hidden;">
+          <div style="background: rgba(255,255,255,0.03); padding: 14px 20px; border-bottom: 1px solid var(--border-translucent); display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="cpu" style="width:16px; height:16px; color: var(--primary);"></i>
+            <span style="font-size: 0.85rem; font-weight: 700;">Aero-Chef Bioreactor #01</span>
+          </div>
+
+          <!-- Chat messages box -->
+          <div id="chat-messages" style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+            <div class="chat-bubble chat-bubble-ai">
+              Namaste! I am your AI Chef-Drone Co-pilot. Tell me how you're feeling, or what kind of taste profile you want, and I'll suggest the perfect flight-ready dosa!
+            </div>
+          </div>
+
+          <!-- Chat form -->
+          <form onsubmit="sendMessageForm(event)" style="padding: 12px; border-top: 1px solid var(--border-translucent); background: rgba(0,0,0,0.4); display: flex; gap: 10px;">
+            <input id="chat-input" type="text" placeholder="Tell AI Chef your current mood/cravings..." class="text-input" style="flex: 1; border-radius: 30px;">
+            <button type="submit" class="btn btn-primary" style="width: 40px; height: 40px; padding: 0; border-radius: 50%; border: none;">
+              <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="container" style="padding-bottom: 80px;">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h2 style="font-size: 2.2rem; font-weight: 800;">
+        Curated <span class="text-gradient-saffron">Aero-Menu</span>
+      </h2>
+      <p style="color: var(--text-secondary); margin-top: 8px;">
+        Engineered recipes specifically textured to retain crispness coefficients during mid-air delivery.
+      </p>
+    </div>
+
+    <div class="grid-responsive">
+      <!-- Card 1 -->
+      <div class="interactive-card" onclick="toggleMenuDetails('menu-podi')">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+          <div style="display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff;">AI-Podi Hyperdrive Dosa</h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Delivery Class: Fastest (Cruiser Jet)</span>
+          </div>
+          <div style="background: rgba(250, 140, 22, 0.08); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(250, 140, 22, 0.15); font-size: 0.7rem; font-weight: 700; color: var(--primary);">
+            Crisp: 98%
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+          Laced with spicy podi, ghee, and crisp onions. Designed for intense mental clarity and high-speed energy.
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px; border: 1px solid var(--border-translucent); font-size: 0.75rem; text-align: center;">
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Spice</span>
+            <span style="font-weight: 700; color: var(--secondary);">🔥🔥🔥</span>
+          </div>
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Temp</span>
+            <span style="font-weight: 700; color: var(--primary);">82°C</span>
+          </div>
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Calories</span>
+            <span style="font-weight: 700; color: #fff;">410 kcal</span>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid var(--border-translucent); padding-top: 12px;">
+          <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">View Ingredients &amp; Specs</span>
+          <i data-lucide="chevron-right" style="width: 14px; height: 14px; color: var(--primary);"></i>
+        </div>
+        <div id="menu-podi" style="display: none; margin-top: 12px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 6px; border-left: 2px solid var(--primary); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+          <p style="margin-bottom: 6px;"><strong>Ingredients:</strong> Fermented rice batter, spiced podi (gunpowder), organic ghee, finely diced shallots.</p>
+          <p><strong>Dosa Pod Weight:</strong> 220g</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="interactive-card" onclick="toggleMenuDetails('menu-masala')">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+          <div style="display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff;">Classic Masala Cyber-Glide</h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Delivery Class: Standard (Rotor Pod)</span>
+          </div>
+          <div style="background: rgba(250, 140, 22, 0.08); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(250, 140, 22, 0.15); font-size: 0.7rem; font-weight: 700; color: var(--primary);">
+            Crisp: 92%
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+          Traditional spiced potato mash enveloped in a crisp golden shell, designed to stay firm on high-speed flight paths.
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px; border: 1px solid var(--border-translucent); font-size: 0.75rem; text-align: center;">
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Spice</span>
+            <span style="font-weight: 700; color: var(--secondary);">🔥🔥</span>
+          </div>
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Temp</span>
+            <span style="font-weight: 700; color: var(--primary);">78°C</span>
+          </div>
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Calories</span>
+            <span style="font-weight: 700; color: #fff;">380 kcal</span>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid var(--border-translucent); padding-top: 12px;">
+          <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">View Ingredients &amp; Specs</span>
+          <i data-lucide="chevron-right" style="width: 14px; height: 14px; color: var(--primary);"></i>
+        </div>
+        <div id="menu-masala" style="display: none; margin-top: 12px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 6px; border-left: 2px solid var(--primary); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+          <p style="margin-bottom: 6px;"><strong>Ingredients:</strong> Lentil-rice shell, spiced potato curry, mustard seeds, curry leaves, turmeric infusion.</p>
+          <p><strong>Dosa Pod Weight:</strong> 260g</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="interactive-card" onclick="toggleMenuDetails('menu-neer')">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+          <div style="display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff;">Neer Ether-Float Dosa</h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Delivery Class: Stealth (Quiet Props)</span>
+          </div>
+          <div style="background: rgba(250, 140, 22, 0.08); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(250, 140, 22, 0.15); font-size: 0.7rem; font-weight: 700; color: var(--primary);">
+            Crisp: 80%
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+          Paper-thin, light-as-air coconut-rice dosa. Extremely soft and digests in hyper-speed.
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px; border: 1px solid var(--border-translucent); font-size: 0.75rem; text-align: center;">
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Spice</span>
+            <span style="font-weight: 700; color: var(--secondary);">🔥</span>
+          </div>
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Temp</span>
+            <span style="font-weight: 700; color: var(--primary);">74°C</span>
+          </div>
+          <div>
+            <span style="display: block; color: var(--text-muted); font-size: 0.6rem; text-transform: uppercase;">Calories</span>
+            <span style="font-weight: 700; color: #fff;">190 kcal</span>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid var(--border-translucent); padding-top: 12px;">
+          <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">View Ingredients &amp; Specs</span>
+          <i data-lucide="chevron-right" style="width: 14px; height: 14px; color: var(--primary);"></i>
+        </div>
+        <div id="menu-neer" style="display: none; margin-top: 12px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 6px; border-left: 2px solid var(--primary); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+          <p style="margin-bottom: 6px;"><strong>Ingredients:</strong> Raw rice extract, coconut milk, pure spring water base.</p>
+          <p><strong>Dosa Pod Weight:</strong> 160g</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Stats -->
+  <section id="stats" class="container" style="padding-bottom: 80px;">
+    <div class="glass-panel" style="padding: 32px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px;">
+        
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+          <div>
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 8px;">
+              Grid Network <span class="text-gradient-saffron">Telemetry</span>
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+              Real-time synchronization data feed from localized Aero-Kitchens and drone hubs across metropolitan sectors.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 40px;">
+            <div style="border-left: 2px solid var(--primary); padding-left: 16px;">
+              <div id="counter-delivered" class="metric-number">4,921</div>
+              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em;">
+                Dosas Delivered Today
+              </span>
+            </div>
+            <div style="border-left: 2px solid var(--accent); padding-left: 16px;">
+              <div id="counter-drones" class="metric-number">42</div>
+              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em;">
+                Active Drones in Flight
+              </span>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border-translucent); border-radius: 10px; padding: 14px; background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">CO-PILOT GPS PING</span>
+              <span style="font-size: 1rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px;">
+                <i data-lucide="wifi" style="width:16px; height:16px; color: var(--accent);"></i> <span id="ping-text">14 ms (Optimal)</span>
+              </span>
+            </div>
+            <button id="btn-ping" onclick="triggerPing()" class="btn btn-secondary" style="padding: 10px; width: 40px; height: 40px; border-radius: 50%; border: none;">
+              <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="background: rgba(0,0,0,0.4); padding: 24px;">
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="shield-check" style="width: 18px; height: 18px; color: var(--accent);"></i> Air corridor Sector Health
+          </h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-translucent); padding-bottom: 8px;">
+              <div>
+                <span style="font-size: 0.85rem; font-weight: 600; display: block; color: #fff;">Sector 1 (Indiranagar Grid)</span>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">18 drones active • Load: High</span>
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent); padding: 4px 8px; background: rgba(46, 184, 114, 0.08); border: 1px solid rgba(46, 184, 114, 0.2); border-radius: 4px;">Normal</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-translucent); padding-bottom: 8px;">
+              <div>
+                <span style="font-size: 0.85rem; font-weight: 600; display: block; color: #fff;">Sector 2 (Koramangala Grid)</span>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">14 drones active • Load: Moderate</span>
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent); padding: 4px 8px; background: rgba(46, 184, 114, 0.08); border: 1px solid rgba(46, 184, 114, 0.2); border-radius: 4px;">Normal</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-translucent); padding-bottom: 8px;">
+              <div>
+                <span style="font-size: 0.85rem; font-weight: 600; display: block; color: #fff;">Sector 3 (HSR Layout Grid)</span>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">10 drones active • Load: Low</span>
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent); padding: 4px 8px; background: rgba(46, 184, 114, 0.08); border: 1px solid rgba(46, 184, 114, 0.2); border-radius: 4px;">Normal</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-translucent); padding-bottom: 8px;">
+              <div>
+                <span style="font-size: 0.85rem; font-weight: 600; display: block; color: #fff;">Sector 4 (Whitefield Grid)</span>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">0 drones active • Load: Standby</span>
+              </div>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--secondary); padding: 4px 8px; background: rgba(245, 34, 45, 0.08); border: 1px solid rgba(245, 34, 45, 0.2); border-radius: 4px;">Wind Advisory</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs Accordions -->
+  <section class="container" style="padding-bottom: 100px;">
+    <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px;">
+      
+      <div>
+        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 12px;">
+          Aero-Dosa <span class="text-gradient-saffron">FAQ Grid</span>
+        </h2>
+        <p style="color: var(--text-secondary); line-height: 1.5;">
+          Curious about drone flight elevations, food sanitation guidelines, or balcony winch safety protocols? Find all telemetry and culinary answers here.
+        </p>
+        <div style="margin-top: 24px; padding: 16px; background: rgba(255,255,255,0.01); border: 1px solid var(--border-translucent); border-radius: 12px; display: flex; gap: 12px; align-items: center;">
+          <i data-lucide="alert-circle" style="width: 20px; height: 20px; color: var(--primary);"></i>
+          <span style="font-size: 0.8rem; color: var(--text-secondary);">
+            Have an urgent drone intercept issue? Contact our flight command line directly at <span style="color: #fff; font-weight: 600;">1800-AERO-DOSA</span>.
+          </span>
+        </div>
+      </div>
+
+      <!-- FAQ right -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="glass-panel" style="padding: 16px 20px; cursor: pointer;" onclick="toggleFaq(0)">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 id="faq-q-0" style="font-size: 1rem; font-weight: 700; color: #fff;">How does the dosa stay crispy during flight?</h3>
+            <i id="faq-icon-0" data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+          </div>
+          <p id="faq-a-0" style="display: none; margin-top: 12px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; border-top: 1px solid var(--border-translucent); padding-top: 12px;">
+            Our drones carry food in specialized 'Thermal Aero-Pods'. These pods use active convection vents that let steam escape while holding a constant 78°C heat, keeping the dosa skin crisp and preventing soggy condensation.
+          </p>
+        </div>
+
+        <div class="glass-panel" style="padding: 16px 20px; cursor: pointer;" onclick="toggleFaq(1)">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 id="faq-q-1" style="font-size: 1rem; font-weight: 700; color: #fff;">What if there is heavy rain or Bangalore traffic?</h3>
+            <i id="faq-icon-1" data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+          </div>
+          <p id="faq-a-1" style="display: none; margin-top: 12px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; border-top: 1px solid var(--border-translucent); padding-top: 12px;">
+            Our autonomous aero-pods fly at 110-150m altitudes, bypassing ground traffic completely. Drones are IP67 weather-sealed and possess quad-axis stabilization sensors to counteract strong monsoon winds and rain.
+          </p>
+        </div>
+
+        <div class="glass-panel" style="padding: 16px 20px; cursor: pointer;" onclick="toggleFaq(2)">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 id="faq-q-2" style="font-size: 1rem; font-weight: 700; color: #fff;">Do I need a landing pad at my house?</h3>
+            <i id="faq-icon-2" data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+          </div>
+          <p id="faq-a-2" style="display: none; margin-top: 12px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; border-top: 1px solid var(--border-translucent); padding-top: 12px;">
+            No landing pad required! Our drones use LiDAR sensors to detect your balcony railing or courtyard. The drone hovers 3 meters above the safety zone and lowers the hot Thermal Aero-Pod using an automated food-grade winch.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="glass-panel" style="border-right: none; border-left: none; border-bottom: none; border-radius: 0; padding: 40px 0 24px 0; margin-top: 40px;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-bottom: 40px;">
+        <div>
+          <span style="font-size: 1.2rem; font-weight: 800; display: block; margin-bottom: 12px;">
+            AIR <span style="color: var(--primary);">DOSA</span>
+          </span>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
+            AI-powered autonomous aero-dosa delivery hubs. Hot. Crispy. In 5 minutes.
+          </p>
+        </div>
+        <div>
+          <span style="font-size: 0.85rem; font-weight: 700; color: #fff; display: block; margin-bottom: 12px; text-transform: uppercase;">
+            Flight Corridors
+          </span>
+          <ul style="list-style: none; font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px;">
+            <li><a href="#stats" style="color: var(--text-secondary); text-decoration: none;">Indiranagar Hub</a></li>
+            <li><a href="#stats" style="color: var(--text-secondary); text-decoration: none;">Koramangala Hub</a></li>
+            <li><a href="#stats" style="color: var(--text-secondary); text-decoration: none;">HSR Layout Hub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--border-translucent); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 0.75rem; color: var(--text-muted);">
+        <span>© 2026 Air Dosa Labs India Private Limited. All altitude rights reserved.</span>
+        <span>Piping Hot Guarantee</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Init Lucide Icons
+    lucide.createIcons();
+
+    // Stats variables
+    let delivered = 4921;
+    let drones = 42;
+    setInterval(() => {
+      delivered += Math.floor(Math.random() * 2) + 1;
+      document.getElementById('counter-delivered').innerText = delivered.toLocaleString();
+      if (Math.random() > 0.8) {
+        drones += Math.random() > 0.5 ? 1 : -1;
+        document.getElementById('counter-drones').innerText = drones;
+      }
+    }, 4000);
+
+    // Ping Function
+    function triggerPing() {
+      const btn = document.getElementById('btn-ping');
+      btn.querySelector('i').classList.add('animate-spin-fast');
+      setTimeout(() => {
+        btn.querySelector('i').classList.remove('animate-spin-fast');
+        const ms = Math.floor(Math.random() * 10) + 8;
+        document.getElementById('ping-text').innerText = `${ms} ms (Optimal)`;
+      }, 800);
+    }
+
+    // Switch Tab
+    function switchTab(tab) {
+      const btnSim = document.getElementById('tab-btn-simulator');
+      const btnChef = document.getElementById('tab-btn-aichef');
+      const viewSim = document.getElementById('view-simulator');
+      const viewChef = document.getElementById('view-aichef');
+
+      if (tab === 'simulator') {
+        btnSim.className = 'tab-btn active';
+        btnChef.className = 'tab-btn inactive';
+        viewSim.style.display = 'grid';
+        viewChef.style.display = 'none';
+      } else {
+        btnSim.className = 'tab-btn inactive';
+        btnChef.className = 'tab-btn active';
+        viewSim.style.display = 'none';
+        viewChef.style.display = 'grid';
+      }
+    }
+
+    // Drone Select
+    let selectedDroneClass = 'Interceptor-AD4';
+    function selectDrone(droneClass) {
+      selectedDroneClass = droneClass;
+      const btnInt = document.getElementById('drone-interceptor');
+      const btnHex = document.getElementById('drone-hexacarrier');
+      if (droneClass === 'Interceptor-AD4') {
+        btnInt.style.background = 'rgba(250, 140, 22, 0.15)';
+        btnInt.style.border = '1px solid var(--primary)';
+        btnInt.style.color = 'var(--primary)';
+        btnHex.style.background = 'rgba(255,255,255,0.03)';
+        btnHex.style.border = '1px solid var(--border-translucent)';
+        btnHex.style.color = 'var(--text-primary)';
+      } else {
+        btnHex.style.background = 'rgba(250, 140, 22, 0.15)';
+        btnHex.style.border = '1px solid var(--primary)';
+        btnHex.style.color = 'var(--primary)';
+        btnInt.style.background = 'rgba(255,255,255,0.03)';
+        btnInt.style.border = '1px solid var(--border-translucent)';
+        btnInt.style.color = 'var(--text-primary)';
+      }
+    }
+
+    // Simulator Runner
+    let isSimulating = false;
+    function runSimulation() {
+      if (isSimulating) return;
+      isSimulating = true;
+
+      const launchBtn = document.getElementById('btn-launch-sim');
+      launchBtn.disabled = true;
+      launchBtn.innerText = '🛸 Delivery Flight in Progress...';
+
+      const statusTxt = document.getElementById('sim-status-txt');
+      const progressTxt = document.getElementById('sim-progress-txt');
+      const progressBar = document.getElementById('sim-progress-bar');
+      const successAlert = document.getElementById('sim-success-alert');
+      successAlert.style.display = 'none';
+
+      const hudAlt = document.getElementById('hud-altitude');
+      const hudSpd = document.getElementById('hud-speed');
+      const hudCrp = document.getElementById('hud-crisp');
+
+      const stepCook = document.getElementById('step-cook');
+      const stepTakeoff = document.getElementById('step-takeoff');
+      const stepCruise = document.getElementById('step-cruise');
+      const stepDrop = document.getElementById('step-dropoff');
+
+      // Reset steps
+      [stepCook, stepTakeoff, stepCruise, stepDrop].forEach(s => s.className = 'timeline-step');
+
+      let progress = 0;
+      const duration = 150; // step intervals
+      const interval = setInterval(() => {
+        progress += 2;
+        progressBar.style.width = progress + '%';
+        progressTxt.innerText = progress + '%';
+
+        if (progress < 25) {
+          statusTxt.innerText = 'STATUS: PREPARING';
+          stepCook.className = 'timeline-step active';
+          hudAlt.innerText = '0 m';
+          hudSpd.innerText = '0 km/h';
+          hudCrp.innerText = '100%';
+        } else if (progress >= 25 && progress < 50) {
+          statusTxt.innerText = 'STATUS: TAKEOFF';
+          stepCook.className = 'timeline-step completed';
+          stepTakeoff.className = 'timeline-step active';
+          hudAlt.innerText = Math.floor((progress - 25) * 4.8) + ' m';
+          hudSpd.innerText = Math.floor((progress - 25) * 2.8) + ' km/h';
+          hudCrp.innerText = '99%';
+        } else if (progress >= 50 && progress < 85) {
+          statusTxt.innerText = 'STATUS: TRANSIT';
+          stepTakeoff.className = 'timeline-step completed';
+          stepCruise.className = 'timeline-step active';
+          hudAlt.innerText = (120 + Math.floor(Math.sin(progress * 2) * 5)) + ' m';
+          hudSpd.innerText = (85 + Math.floor(Math.sin(progress) * 4)) + ' km/h';
+          hudCrp.innerText = Math.max(90, Math.floor(100 - (progress - 25) * 0.15)) + '%';
+        } else if (progress >= 85 && progress < 100) {
+          statusTxt.innerText = 'STATUS: DROPOFF';
+          stepCruise.className = 'timeline-step completed';
+          stepDrop.className = 'timeline-step active';
+          hudAlt.innerText = Math.max(5, Math.floor(120 - (progress - 85) * 7.6)) + ' m';
+          hudSpd.innerText = Math.max(0, Math.floor(85 - (progress - 85) * 5.6)) + ' km/h';
+          hudCrp.innerText = Math.max(92, Math.floor(98 - (progress - 85) * 0.2)) + '%';
+        } else if (progress >= 100) {
+          clearInterval(interval);
+          statusTxt.innerText = 'STATUS: DELIVERED';
+          stepDrop.className = 'timeline-step completed';
+          hudAlt.innerText = '0 m';
+          hudSpd.innerText = '0 km/h';
+
+          const selectedDosa = document.getElementById('sim-dosa').value;
+          const selectedChutney = document.getElementById('sim-chutney').value;
+          document.getElementById('success-alert-message').innerText = `Your ${selectedDosa} Dosa landed hot and crispy with ${selectedChutney} chutney. Enjoy!`;
+          successAlert.style.display = 'block';
+
+          launchBtn.disabled = false;
+          launchBtn.innerHTML = '🚀 Ignite Griddle & Launch Drone';
+          isSimulating = false;
+        }
+      }, duration);
+    }
+
+    // AI Chef messages helper
+    const chatMessages = document.getElementById('chat-messages');
+
+    function appendMessage(sender, text) {
+      const bubble = document.createElement('div');
+      bubble.className = `chat-bubble chat-bubble-${sender}`;
+      bubble.innerText = text;
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function submitPrompt(text) {
+      appendMessage('user', text);
+      simulateAiResponse(text);
+    }
+
+    function sendMessageForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage('user', text);
+      input.value = '';
+      simulateAiResponse(text);
+    }
+
+    function simulateAiResponse(userInput) {
+      // Create and append typing indicator
+      const typing = document.createElement('div');
+      typing.id = 'chat-typing-indicator';
+      typing.className = 'chat-bubble chat-bubble-ai';
+      typing.style.display = 'flex';
+      typing.style.gap = '4px';
+      typing.style.alignItems = 'center';
+      typing.innerHTML = `<span class="animate-spin-fast" style="width: 12px; height: 12px; border: 2px solid var(--primary); border-top-color: transparent; border-radius: 50%; display: inline-block;"></span>
+                          <span>AI Chef is computing crispy ratios...</span>`;
+      chatMessages.appendChild(typing);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      setTimeout(() => {
+        // Remove typing indicator
+        document.getElementById('chat-typing-indicator').remove();
+        
+        let aiResponse = "";
+        const text = userInput.toLowerCase();
+
+        if (text.includes("coding") || text.includes("computer") || text.includes("work") || text.includes("laptop")) {
+          aiResponse = "Analyzing cerebral load... Recommended: AI-Podi Hyperdrive Dosa. Infused with double ghee, high-protein batter, and explosive gunpowder podi. Loaded with slow-release carbs to sustain a 6-hour coding sprint. ETA: 4 mins via Jet-Stream Drone!";
+        } else if (text.includes("spicy") || text.includes("hangover") || text.includes("cure") || text.includes("heavy") || text.includes("fiery")) {
+          aiResponse = "System alert: high sodium/spiciness cravings detected. Recommended: Cheese Blast Drone-Drop Dosa. A molten blanket of cheddar and local spices, paired with Fiery Red Tomato-Ginger chutney. Instantly resets flavor alignment. Cruised in our heavy-lift thermo pod to seal in absolute warmth.";
+        } else if (text.includes("light") || text.includes("healthy") || text.includes("diet") || text.includes("gluten") || text.includes("clean")) {
+          aiResponse = "Caloric scan active. Recommended: Neer Ether-Float Dosa. Paper-thin, water-light rice batter, served with cool coconut-mint chutney. Zero heavy oil, high digestibility. Transported via stealth-propeller drone to avoid any aerodynamic turbulence. Only 180 kcal!";
+        } else {
+          aiResponse = "Excellent request! For your mood, I recommend our signature Classic Masala Cyber-Glide. It features golden-crisped fermented batter, spiced potato smash, and caramelized onion layers. Perfectly optimized for aero-delivery, holding its 92% crispiness rating for up to a 6km flight path!";
+        }
+
+        appendMessage('ai', aiResponse);
+      }, 1200);
+    }
+
+    // Toggle menu details card
+    function toggleMenuDetails(id) {
+      const panel = document.getElementById(id);
+      const isHidden = panel.style.display === 'none' || panel.style.display === '';
+      panel.style.display = isHidden ? 'block' : 'none';
+      
+      // Toggle arrow icon style
+      const card = panel.parentElement;
+      const icon = card.querySelector('i[data-lucide="chevron-right"], i[data-lucide="chevron-down"]');
+      if (icon) {
+        if (isHidden) {
+          icon.setAttribute('data-lucide', 'chevron-down');
+        } else {
+          icon.setAttribute('data-lucide', 'chevron-right');
+        }
+        lucide.createIcons();
+      }
+    }
+
+    // Toggle FAQ
+    function toggleFaq(index) {
+      const answer = document.getElementById(`faq-a-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const question = document.getElementById(`faq-q-${index}`);
+      const isHidden = answer.style.display === 'none' || answer.style.display === '';
+
+      if (isHidden) {
+        answer.style.display = 'block';
+        icon.setAttribute('data-lucide', 'chevron-down');
+        question.style.color = 'var(--primary)';
+      } else {
+        answer.style.display = 'none';
+        icon.setAttribute('data-lucide', 'chevron-right');
+        question.style.color = '#fff';
+      }
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
